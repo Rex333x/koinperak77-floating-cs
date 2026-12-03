@@ -34,6 +34,18 @@ git push -u origin main
 git tag v1 && git push origin v1
 ```
 
+## Push + verifikasi satu perintah
+
+Dari folder project (bukan dari dalam `jsdelivr-repo`):
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File jsdelivr-repo\push.ps1 -User USERNAME_GITHUB
+```
+
+Skrip akan: set remote `origin`, rename branch ke `main`, push `main` + tag `v1`, lalu polling `https://cdn.jsdelivr.net/gh/USERNAME/koinperak77-floating-cs@v1/floating-cs.js` sampai **HTTP 200** dan SHA256-nya **sama** dengan `floating-cs.js` lokal, kemudian mencetak tag `<script>` siap tempel.
+
+Opsi: `-Tag v2`, `-WaitSeconds 600`, `-Purge` (minta jsDelivr hapus cache), `-SkipPush` (hanya verifikasi).
+
 ## URL jsDelivr
 
 Ganti `USERNAME` dengan username GitHub Anda:
